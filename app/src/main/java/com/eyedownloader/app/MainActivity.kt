@@ -99,7 +99,7 @@ class MainActivity : android.app.Activity() {
             setHintTextColor(muted)
             setTextColor(white)
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setPadding(dp(14), dp(12), dp(14), dp(12))
             background = rounded(panel, 12)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or

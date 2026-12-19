@@ -38,13 +38,13 @@ class MainActivity : android.app.Activity() {
         manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
         ids.addAll(prefs.getStringSet("ids", emptySet()).orEmpty().mapNotNull { it.toLongOrNull() })
         buildUi()
-        registerReceiver(completedReceiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE))
+        
         refreshDownloads()
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(refreshTask)
-        try { unregisterReceiver(completedReceiver) } catch (_: Exception) {}
+        
         super.onDestroy()
     }
 
